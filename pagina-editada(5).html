@@ -1,0 +1,1047 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+            <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css'>
+            <style>*{box-sizing:border-box;}body{padding:1rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff8e7;
+      color: #5a1e1e;
+    }
+
+    header {
+      background: #c62828;
+      color: white;
+      text-align: center;
+      padding: 20px 15px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .status-loja {
+      background: #ffe082;
+      color: #5a1e1e;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 15px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #c62828;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    h3 {
+      margin: 15px 0 8px;
+      color: #8e2424;
+    }
+
+    .item-card {
+      border: 1px solid #f1d6b8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fffdf9;
+    }
+
+    .item-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .preco {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    input, select, button, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid #d9b58c;
+      font-size: 15px;
+    }
+
+    button {
+      background: #c62828;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #a51f1f;
+    }
+
+    .btn-secundario {
+      background: #ef6c00;
+    }
+
+    .btn-secundario:hover {
+      background: #d65f00;
+    }
+
+    .btn-excluir {
+      background: #757575;
+    }
+
+    .btn-excluir:hover {
+      background: #5f5f5f;
+    }
+
+    .linha-botoes {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .linha-botoes button {
+      margin: 0;
+    }
+
+    .pedido-box {
+      position: sticky;
+      top: 10px;
+    }
+
+    .pedido-item {
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      color: #c62828;
+      margin-top: 15px;
+    }
+
+    .painel {
+      background: #fff3cd;
+      border: 2px dashed #ef6c00;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .admin-tabs button {
+      width: auto;
+      padding: 10px 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .aviso {
+      background: #fff9c4;
+      color: #795548;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .lista-admin .item-admin {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .lista-admin .acoes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lista-admin .acoes button {
+      width: auto;
+      padding: 8px 12px;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .pedido-box {
+        position: static;
+      }
+    }</style></head><body><meta charset="UTF-8" class="">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" class="">
+  <title class="">Marmitaria Tempero da Wal</title>
+  
+
+
+  <header class="">
+    <h1 class="">Marmitaria Tempero da Wal</h1>
+    <p class="">
+      Aberto para pedidos das <strong class="">09h às 14h</strong> e das <strong class="">17h às 21h</strong><br class="">
+      Entre esse intervalo: <strong class="">Loja fechada, abriremos no próximo horário</strong><br class="">
+      Delivery: <strong class="">(19) 99784-5415</strong>
+    </p>
+  </header>
+
+  <div class="status-loja" id="statusLoja">Loja aberta para pedidos agora.</div>
+
+  <div class="container">
+    <div class="grid-2">
+      <div class="">
+        <div class="box">
+          <h2 class="">Monte seu pedido</h2>
+
+          <h3 class="">Marmitas</h3>
+
+          <div class="item-card">
+            <strong class="">Marmita Pequena</strong>
+            <span class="preco">R$ 13,00</span>
+            <button onclick="adicionarMarmita('Pequena', 13, 1)" class="">Escolher 1 mistura</button>
+          </div>
+
+          <div class="item-card">
+            <strong class="">Marmita Média</strong>
+            <span class="preco">R$ 18,00</span>
+            <button onclick="adicionarMarmita('Média', 18, 2)" class="">Escolher 2 misturas</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2 class="">Cardápio do Dia</h2>
+
+          <h3 class="">Bases fixas</h3>
+          <div class="item-card">
+            Arroz, Feijão Carioca ou Preto, Macarrão, Farofa
+          </div>
+
+          <h3 class="">Misturas</h3>
+          <div id="misturasCliente" class=""><div class="item-card">
+          <strong>Pernil em Cubos ao Molho</strong>
+          <div>Inclusa conforme a marmita</div>
+        </div><div class="item-card">
+          <strong>Lasanha de Frango</strong>
+          <div>Inclusa conforme a marmita</div>
+        </div><div class="item-card">
+          <strong>Omelete com Bacon</strong>
+          <div>Inclusa conforme a marmita</div>
+        </div></div>
+
+          <h3 class="">Sobremesas</h3>
+          <div id="sobremesasCliente" class=""><div class="item-card">
+          <strong>Arroz Doce</strong>
+          <span class="preco">R$&nbsp;5,00</span>
+          <button onclick="adicionarExtraAoPedido('Sobremesa', 'Arroz Doce', 5)">Adicionar sobremesa</button>
+        </div><div class="item-card">
+          <strong>Mousse</strong>
+          <span class="preco">R$&nbsp;6,00</span>
+          <button onclick="adicionarExtraAoPedido('Sobremesa', 'Mousse', 6)">Adicionar sobremesa</button>
+        </div></div>
+
+          <h3 class="">Bebidas</h3>
+          <div id="bebidasCliente" class=""><div class="item-card">
+          <strong>Caçulinha</strong>
+          <span class="preco">R$&nbsp;4,00</span>
+          <button onclick="adicionarExtraAoPedido('Bebida', 'Caçulinha', 4)">Adicionar bebida</button>
+        </div><div class="item-card">
+          <strong>Lata</strong>
+          <span class="preco">R$&nbsp;7,00</span>
+          <button onclick="adicionarExtraAoPedido('Bebida', 'Lata', 7)">Adicionar bebida</button>
+        </div><div class="item-card">
+          <strong>600ml</strong>
+          <span class="preco">R$&nbsp;10,00</span>
+          <button onclick="adicionarExtraAoPedido('Bebida', '600ml', 10)">Adicionar bebida</button>
+        </div></div>
+        </div>
+      </div>
+
+      <div class="">
+        <div class="box pedido-box">
+          <h2 class="">Seu pedido</h2>
+          <div id="listaPedido" class=""><p>Nenhum item no pedido.</p></div>
+          <div class="total" id="totalPedido">Total: R$ 0,00</div>
+          <button onclick="enviarWhatsApp()" class="">Enviar pedido pelo WhatsApp</button>
+        </div>
+
+        <div class="box" style="text-align:right; background:transparent; box-shadow:none; padding:0; margin-bottom:10px;">
+          <button onclick="abrirLoginPainel()" style="width:auto; padding:6px 10px; font-size:12px; opacity:0.55;" class="">
+            Área restrita
+          </button>
+        </div>
+
+        <div class="box hidden" id="loginAdmin">
+          <h2 class="">Acesso ao Painel</h2>
+          <p class="">Digite a senha para editar o cardápio.</p>
+
+          <input type="password" id="senhaAdmin" placeholder="Digite a senha" class="">
+
+          <div class="linha-botoes">
+            <button onclick="verificarSenha()" class="">Entrar</button>
+            <button class="btn-secundario" onclick="fecharLoginPainel()">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="box painel hidden" id="painelAdmin">
+          <h2 class="">Painel de edição</h2>
+
+          <div class="aviso">
+            Área restrita para editar misturas, sobremesas, bebidas, clientes e cupons.
+          </div>
+
+          <div class="linha-botoes" style="margin-bottom:12px;">
+            <button class="btn-secundario" onclick="fecharPainel()">Fechar painel</button>
+          </div>
+
+          <div class="admin-tabs">
+            <button type="button" onclick="mostrarAba('misturas')" class="">Misturas</button>
+            <button type="button" onclick="mostrarAba('sobremesas')" class="">Sobremesas</button>
+            <button type="button" onclick="mostrarAba('bebidas')" class="">Bebidas</button>
+            <button type="button" onclick="mostrarAba('clientes')" class="">Clientes</button>
+            <button type="button" onclick="mostrarAba('cupons')" class="">Cupons</button>
+          </div>
+
+          <div id="aba-misturas" class="aba-admin">
+            <h3 class="">Editar Misturas</h3>
+            <input type="text" id="misturas-nome" placeholder="Nome da mistura" class="">
+            <input type="text" id="misturas-preco" placeholder="Preço da mistura" class="">
+            <button id="btn-misturas" onclick="adicionarOuEditarItem('misturas')" class="">Adicionar</button>
+            <button class="btn-secundario" onclick="limparFormulario('misturas')">Cancelar edição</button>
+            <div class="lista-admin" id="lista-misturas"><div class="item-admin">
+          <div>
+            <strong>Pernil em Cubos ao Molho</strong>
+            <div class="preco">R$&nbsp;0,00</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('misturas', 0)">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('misturas', 0)">Excluir</button>
+          </div>
+        </div><div class="item-admin">
+          <div>
+            <strong>Lasanha de Frango</strong>
+            <div class="preco">R$&nbsp;0,00</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('misturas', 1)">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('misturas', 1)">Excluir</button>
+          </div>
+        </div><div class="item-admin">
+          <div>
+            <strong>Omelete com Bacon</strong>
+            <div class="preco">R$&nbsp;0,00</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('misturas', 2)">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('misturas', 2)">Excluir</button>
+          </div>
+        </div></div>
+          </div>
+
+          <div id="aba-sobremesas" class="aba-admin hidden">
+            <h3 class="">Editar Sobremesas</h3>
+            <input type="text" id="sobremesas-nome" placeholder="Nome da sobremesa" class="">
+            <input type="text" id="sobremesas-preco" placeholder="Preço da sobremesa" class="">
+            <button id="btn-sobremesas" onclick="adicionarOuEditarItem('sobremesas')" class="">Adicionar</button>
+            <button class="btn-secundario" onclick="limparFormulario('sobremesas')">Cancelar edição</button>
+            <div class="lista-admin" id="lista-sobremesas"><div class="item-admin">
+          <div>
+            <strong>Arroz Doce</strong>
+            <div class="preco">R$&nbsp;5,00</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('sobremesas', 0)">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('sobremesas', 0)">Excluir</button>
+          </div>
+        </div><div class="item-admin">
+          <div>
+            <strong>Mousse</strong>
+            <div class="preco">R$&nbsp;6,00</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('sobremesas', 1)">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('sobremesas', 1)">Excluir</button>
+          </div>
+        </div></div>
+          </div>
+
+          <div id="aba-bebidas" class="aba-admin hidden">
+            <h3 class="">Editar Bebidas</h3>
+            <input type="text" id="bebidas-nome" placeholder="Nome da bebida" class="">
+            <input type="text" id="bebidas-preco" placeholder="Preço da bebida" class="">
+            <button id="btn-bebidas" onclick="adicionarOuEditarItem('bebidas')" class="">Adicionar</button>
+            <button class="btn-secundario" onclick="limparFormulario('bebidas')">Cancelar edição</button>
+            <div class="lista-admin" id="lista-bebidas"><div class="item-admin">
+          <div>
+            <strong>Caçulinha</strong>
+            <div class="preco">R$&nbsp;4,00</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('bebidas', 0)">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('bebidas', 0)">Excluir</button>
+          </div>
+        </div><div class="item-admin">
+          <div>
+            <strong>Lata</strong>
+            <div class="preco">R$&nbsp;7,00</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('bebidas', 1)">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('bebidas', 1)">Excluir</button>
+          </div>
+        </div><div class="item-admin">
+          <div>
+            <strong>600ml</strong>
+            <div class="preco">R$&nbsp;10,00</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('bebidas', 2)">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('bebidas', 2)">Excluir</button>
+          </div>
+        </div></div>
+          </div>
+
+          <div id="aba-clientes" class="aba-admin hidden">
+            <h3 class="">Cadastro de Clientes</h3>
+            <input type="text" id="clientes-nome" placeholder="Nome do cliente" class="">
+            <input type="text" id="clientes-telefone" placeholder="Telefone do cliente" class="">
+            <input type="text" id="clientes-endereco" placeholder="Endereço do cliente" class="">
+            <button id="btn-clientes" onclick="adicionarOuEditarCliente()" class="">Adicionar</button>
+            <button class="btn-secundario" onclick="limparFormularioCliente()">Cancelar edição</button>
+            <div class="lista-admin" id="lista-clientes"><p>Nenhum cliente cadastrado.</p></div>
+          </div>
+
+          <div id="aba-cupons" class="aba-admin hidden">
+            <h3 class="">Cadastro de Cupons</h3>
+            <input type="text" id="cupons-codigo" placeholder="Código do cupom" class="">
+            <input type="text" id="cupons-desconto" placeholder="Desconto em %" class="">
+            <button id="btn-cupons" onclick="adicionarOuEditarCupom()" class="">Adicionar</button>
+            <button class="btn-secundario" onclick="limparFormularioCupom()">Cancelar edição</button>
+            <div class="lista-admin" id="lista-cupons"><p>Nenhum cupom cadastrado.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cardapioWalCompleto";
+    const SENHA_PAINEL = "1234";
+
+    const state = {
+      misturas: [
+        { nome: "Pernil em Cubos ao Molho", preco: "0.00" },
+        { nome: "Lasanha de Frango", preco: "0.00" },
+        { nome: "Omelete com Bacon", preco: "0.00" }
+      ],
+      sobremesas: [
+        { nome: "Arroz Doce", preco: "5.00" },
+        { nome: "Mousse", preco: "6.00" }
+      ],
+      bebidas: [
+        { nome: "Caçulinha", preco: "4.00" },
+        { nome: "Lata", preco: "7.00" },
+        { nome: "600ml", preco: "10.00" }
+      ],
+      clientes: [],
+      cupons: [],
+      pedido: [],
+      editando: {
+        tipo: null,
+        index: -1
+      },
+      editandoCliente: -1,
+      editandoCupom: -1
+    };
+
+    function salvarDados() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        misturas: state.misturas,
+        sobremesas: state.sobremesas,
+        bebidas: state.bebidas,
+        clientes: state.clientes,
+        cupons: state.cupons
+      }));
+    }
+
+    function carregarDados() {
+      const salvo = localStorage.getItem(STORAGE_KEY);
+      if (salvo) {
+        const dados = JSON.parse(salvo);
+        state.misturas = dados.misturas || [];
+        state.sobremesas = dados.sobremesas || [];
+        state.bebidas = dados.bebidas || [];
+        state.clientes = dados.clientes || [];
+        state.cupons = dados.cupons || [];
+      }
+    }
+
+    function formatarPreco(valor) {
+      const numero = Number(valor || 0);
+      return numero.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function atualizarStatusLoja() {
+      const agora = new Date();
+      const hora = agora.getHours();
+      const minuto = agora.getMinutes();
+      const totalMinutos = hora * 60 + minuto;
+
+      const inicio1 = 9 * 60;
+      const fim1 = 14 * 60;
+      const inicio2 = 17 * 60;
+      const fim2 = 21 * 60;
+
+      const status = document.getElementById("statusLoja");
+
+      if ((totalMinutos >= inicio1 && totalMinutos < fim1) || (totalMinutos >= inicio2 && totalMinutos < fim2)) {
+        status.textContent = "Loja aberta para pedidos agora.";
+      } else if (totalMinutos >= fim1 && totalMinutos < inicio2) {
+        status.textContent = "Loja fechada no momento. Abriremos às 17h.";
+      } else {
+        status.textContent = "Loja fechada no momento. Abriremos às 09h.";
+      }
+    }
+
+    function mostrarAba(tipo) {
+      document.querySelectorAll(".aba-admin").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`aba-${tipo}`).classList.remove("hidden");
+    }
+
+    function abrirLoginPainel() {
+      document.getElementById("loginAdmin").classList.remove("hidden");
+      document.getElementById("painelAdmin").classList.add("hidden");
+      document.getElementById("senhaAdmin").value = "";
+    }
+
+    function fecharLoginPainel() {
+      document.getElementById("loginAdmin").classList.add("hidden");
+      document.getElementById("senhaAdmin").value = "";
+    }
+
+    function verificarSenha() {
+      const senha = document.getElementById("senhaAdmin").value;
+
+      if (senha === SENHA_PAINEL) {
+        document.getElementById("loginAdmin").classList.add("hidden");
+        document.getElementById("painelAdmin").classList.remove("hidden");
+        mostrarAba("misturas");
+      } else {
+        alert("Senha incorreta!");
+      }
+    }
+
+    function fecharPainel() {
+      document.getElementById("painelAdmin").classList.add("hidden");
+      document.getElementById("loginAdmin").classList.add("hidden");
+      document.getElementById("senhaAdmin").value = "";
+    }
+
+    function limparFormulario(tipo) {
+      document.getElementById(`${tipo}-nome`).value = "";
+      document.getElementById(`${tipo}-preco`).value = "";
+
+      state.editando.tipo = null;
+      state.editando.index = -1;
+
+      const botao = document.getElementById(`btn-${tipo}`);
+      if (botao) botao.textContent = "Adicionar";
+    }
+
+    function adicionarOuEditarItem(tipo) {
+      const nomeInput = document.getElementById(`${tipo}-nome`);
+      const precoInput = document.getElementById(`${tipo}-preco`);
+
+      const nome = nomeInput.value.trim();
+      const preco = precoInput.value.trim().replace(",", ".");
+
+      if (!nome) {
+        alert("Digite o nome do item.");
+        return;
+      }
+
+      if (preco && isNaN(Number(preco))) {
+        alert("Digite um preço válido.");
+        return;
+      }
+
+      const item = {
+        nome,
+        preco: preco || "0.00"
+      };
+
+      if (state.editando.tipo === tipo && state.editando.index > -1) {
+        state[tipo][state.editando.index] = item;
+      } else {
+        state[tipo].push(item);
+      }
+
+      salvarDados();
+      renderizarTudo();
+      limparFormulario(tipo);
+    }
+
+    function editarItem(tipo, index) {
+      const item = state[tipo][index];
+      document.getElementById(`${tipo}-nome`).value = item.nome || "";
+      document.getElementById(`${tipo}-preco`).value = item.preco || "";
+
+      state.editando.tipo = tipo;
+      state.editando.index = index;
+
+      const botao = document.getElementById(`btn-${tipo}`);
+      if (botao) botao.textContent = "Salvar edição";
+    }
+
+    function excluirItem(tipo, index) {
+      if (!confirm("Deseja excluir este item?")) return;
+
+      state[tipo].splice(index, 1);
+
+      if (state.editando.tipo === tipo && state.editando.index === index) {
+        limparFormulario(tipo);
+      }
+
+      salvarDados();
+      renderizarTudo();
+    }
+
+    function renderizarListaAdmin(tipo) {
+      const lista = document.getElementById(`lista-${tipo}`);
+      if (!lista) return;
+
+      lista.innerHTML = "";
+
+      if (state[tipo].length === 0) {
+        lista.innerHTML = "<p>Nenhum item cadastrado.</p>";
+        return;
+      }
+
+      state[tipo].forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "item-admin";
+
+        div.innerHTML = `
+          <div>
+            <strong>${item.nome}</strong>
+            <div class="preco">${formatarPreco(item.preco)}</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarItem('${tipo}', ${index})">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirItem('${tipo}', ${index})">Excluir</button>
+          </div>
+        `;
+
+        lista.appendChild(div);
+      });
+    }
+
+    function renderizarMisturasCliente() {
+      const box = document.getElementById("misturasCliente");
+      box.innerHTML = "";
+
+      if (state.misturas.length === 0) {
+        box.innerHTML = "<div class='item-card'>Nenhuma mistura cadastrada no momento.</div>";
+        return;
+      }
+
+      state.misturas.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "item-card";
+        div.innerHTML = `
+          <strong>${item.nome}</strong>
+          <div>${item.preco && Number(item.preco) > 0 ? `<span class="preco">+ ${formatarPreco(item.preco)}</span>` : "Inclusa conforme a marmita"}</div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function renderizarSobremesasCliente() {
+      const box = document.getElementById("sobremesasCliente");
+      box.innerHTML = "";
+
+      if (state.sobremesas.length === 0) {
+        box.innerHTML = "<div class='item-card'>Nenhuma sobremesa cadastrada no momento.</div>";
+        return;
+      }
+
+      state.sobremesas.forEach((item) => {
+        const nomeSeguro = item.nome.replace(/'/g, "\\'");
+        const div = document.createElement("div");
+        div.className = "item-card";
+        div.innerHTML = `
+          <strong>${item.nome}</strong>
+          <span class="preco">${formatarPreco(item.preco)}</span>
+          <button onclick="adicionarExtraAoPedido('Sobremesa', '${nomeSeguro}', ${Number(item.preco) || 0})">Adicionar sobremesa</button>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function renderizarBebidasCliente() {
+      const box = document.getElementById("bebidasCliente");
+      box.innerHTML = "";
+
+      if (state.bebidas.length === 0) {
+        box.innerHTML = "<div class='item-card'>Nenhuma bebida cadastrada no momento.</div>";
+        return;
+      }
+
+      state.bebidas.forEach((item) => {
+        const nomeSeguro = item.nome.replace(/'/g, "\\'");
+        const div = document.createElement("div");
+        div.className = "item-card";
+        div.innerHTML = `
+          <strong>${item.nome}</strong>
+          <span class="preco">${formatarPreco(item.preco)}</span>
+          <button onclick="adicionarExtraAoPedido('Bebida', '${nomeSeguro}', ${Number(item.preco) || 0})">Adicionar bebida</button>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function adicionarMarmita(tamanho, precoBase, qtdMisturas) {
+      if (state.misturas.length === 0) {
+        alert("Cadastre ao menos uma mistura antes.");
+        return;
+      }
+
+      let misturasDisponiveis = state.misturas.map((m, i) => `${i + 1} - ${m.nome}`).join("\n");
+      let escolhidas = [];
+
+      for (let i = 0; i < qtdMisturas; i++) {
+        const escolha = prompt(`Escolha a mistura ${i + 1} da marmita ${tamanho}:\n\n${misturasDisponiveis}`);
+        if (escolha === null) return;
+
+        const index = parseInt(escolha) - 1;
+
+        if (isNaN(index) || !state.misturas[index]) {
+          alert("Escolha inválida.");
+          return;
+        }
+
+        escolhidas.push(state.misturas[index].nome);
+      }
+
+      state.pedido.push({
+        tipo: "Marmita",
+        nome: `Marmita ${tamanho}`,
+        detalhes: escolhidas.join(", "),
+        preco: precoBase
+      });
+
+      renderizarPedido();
+    }
+
+    function adicionarExtraAoPedido(tipo, nome, preco) {
+      state.pedido.push({
+        tipo,
+        nome,
+        detalhes: "",
+        preco
+      });
+
+      renderizarPedido();
+    }
+
+    function removerDoPedido(index) {
+      state.pedido.splice(index, 1);
+      renderizarPedido();
+    }
+
+    function renderizarPedido() {
+      const lista = document.getElementById("listaPedido");
+      const total = document.getElementById("totalPedido");
+      lista.innerHTML = "";
+
+      let soma = 0;
+
+      if (state.pedido.length === 0) {
+        lista.innerHTML = "<p>Nenhum item no pedido.</p>";
+        total.textContent = "Total: R$ 0,00";
+        return;
+      }
+
+      state.pedido.forEach((item, index) => {
+        soma += Number(item.preco);
+
+        const div = document.createElement("div");
+        div.className = "pedido-item";
+
+        div.innerHTML = `
+          <strong>${item.nome}</strong><br>
+          ${item.detalhes ? `<small>${item.detalhes}</small><br>` : ""}
+          <span class="preco">${formatarPreco(item.preco)}</span>
+          <div class="linha-botoes">
+            <button class="btn-excluir" onclick="removerDoPedido(${index})">Remover</button>
+          </div>
+        `;
+
+        lista.appendChild(div);
+      });
+
+      total.textContent = `Total: ${formatarPreco(soma)}`;
+    }
+
+    function enviarWhatsApp() {
+      if (state.pedido.length === 0) {
+        alert("Adicione itens ao pedido antes de enviar.");
+        return;
+      }
+
+      let mensagem = "Olá! Quero fazer um pedido:%0A%0A";
+      let total = 0;
+
+      state.pedido.forEach((item) => {
+        mensagem += `- ${item.nome}`;
+        if (item.detalhes) mensagem += ` (${item.detalhes})`;
+        mensagem += ` - ${formatarPreco(item.preco)}%0A`;
+        total += Number(item.preco);
+      });
+
+      mensagem += `%0ATotal: ${formatarPreco(total)}`;
+      mensagem += `%0A%0AEnviado pelo cardápio digital.`;
+
+      const telefone = "5519997845415";
+      const url = `https://wa.me/${telefone}?text=${mensagem}`;
+      window.open(url, "_blank");
+    }
+
+    function limparFormularioCliente() {
+      document.getElementById("clientes-nome").value = "";
+      document.getElementById("clientes-telefone").value = "";
+      document.getElementById("clientes-endereco").value = "";
+      state.editandoCliente = -1;
+      document.getElementById("btn-clientes").textContent = "Adicionar";
+    }
+
+    function adicionarOuEditarCliente() {
+      const nome = document.getElementById("clientes-nome").value.trim();
+      const telefone = document.getElementById("clientes-telefone").value.trim();
+      const endereco = document.getElementById("clientes-endereco").value.trim();
+
+      if (!nome) {
+        alert("Digite o nome do cliente.");
+        return;
+      }
+
+      const cliente = { nome, telefone, endereco };
+
+      if (state.editandoCliente > -1) {
+        state.clientes[state.editandoCliente] = cliente;
+      } else {
+        state.clientes.push(cliente);
+      }
+
+      salvarDados();
+      renderizarClientes();
+      limparFormularioCliente();
+    }
+
+    function editarCliente(index) {
+      const cliente = state.clientes[index];
+      document.getElementById("clientes-nome").value = cliente.nome || "";
+      document.getElementById("clientes-telefone").value = cliente.telefone || "";
+      document.getElementById("clientes-endereco").value = cliente.endereco || "";
+      state.editandoCliente = index;
+      document.getElementById("btn-clientes").textContent = "Salvar edição";
+    }
+
+    function excluirCliente(index) {
+      if (!confirm("Deseja excluir este cliente?")) return;
+
+      state.clientes.splice(index, 1);
+
+      if (state.editandoCliente === index) {
+        limparFormularioCliente();
+      }
+
+      salvarDados();
+      renderizarClientes();
+    }
+
+    function renderizarClientes() {
+      const lista = document.getElementById("lista-clientes");
+      if (!lista) return;
+
+      lista.innerHTML = "";
+
+      if (state.clientes.length === 0) {
+        lista.innerHTML = "<p>Nenhum cliente cadastrado.</p>";
+        return;
+      }
+
+      state.clientes.forEach((cliente, index) => {
+        const div = document.createElement("div");
+        div.className = "item-admin";
+
+        div.innerHTML = `
+          <div>
+            <strong>${cliente.nome}</strong>
+            <div>${cliente.telefone || "Sem telefone"}</div>
+            <div>${cliente.endereco || "Sem endereço"}</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarCliente(${index})">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirCliente(${index})">Excluir</button>
+          </div>
+        `;
+
+        lista.appendChild(div);
+      });
+    }
+
+    function limparFormularioCupom() {
+      document.getElementById("cupons-codigo").value = "";
+      document.getElementById("cupons-desconto").value = "";
+      state.editandoCupom = -1;
+      document.getElementById("btn-cupons").textContent = "Adicionar";
+    }
+
+    function adicionarOuEditarCupom() {
+      const codigo = document.getElementById("cupons-codigo").value.trim().toUpperCase();
+      const desconto = document.getElementById("cupons-desconto").value.trim().replace(",", ".");
+
+      if (!codigo) {
+        alert("Digite o código do cupom.");
+        return;
+      }
+
+      if (!desconto || isNaN(Number(desconto))) {
+        alert("Digite um desconto válido.");
+        return;
+      }
+
+      const cupom = {
+        codigo,
+        desconto: Number(desconto)
+      };
+
+      if (state.editandoCupom > -1) {
+        state.cupons[state.editandoCupom] = cupom;
+      } else {
+        state.cupons.push(cupom);
+      }
+
+      salvarDados();
+      renderizarCupons();
+      limparFormularioCupom();
+    }
+
+    function editarCupom(index) {
+      const cupom = state.cupons[index];
+      document.getElementById("cupons-codigo").value = cupom.codigo || "";
+      document.getElementById("cupons-desconto").value = cupom.desconto || "";
+      state.editandoCupom = index;
+      document.getElementById("btn-cupons").textContent = "Salvar edição";
+    }
+
+    function excluirCupom(index) {
+      if (!confirm("Deseja excluir este cupom?")) return;
+
+      state.cupons.splice(index, 1);
+
+      if (state.editandoCupom === index) {
+        limparFormularioCupom();
+      }
+
+      salvarDados();
+      renderizarCupons();
+    }
+
+    function renderizarCupons() {
+      const lista = document.getElementById("lista-cupons");
+      if (!lista) return;
+
+      lista.innerHTML = "";
+
+      if (state.cupons.length === 0) {
+        lista.innerHTML = "<p>Nenhum cupom cadastrado.</p>";
+        return;
+      }
+
+      state.cupons.forEach((cupom, index) => {
+        const div = document.createElement("div");
+        div.className = "item-admin";
+
+        div.innerHTML = `
+          <div>
+            <strong>${cupom.codigo}</strong>
+            <div>${cupom.desconto}% de desconto</div>
+          </div>
+          <div class="acoes">
+            <button type="button" onclick="editarCupom(${index})">Editar</button>
+            <button type="button" class="btn-excluir" onclick="excluirCupom(${index})">Excluir</button>
+          </div>
+        `;
+
+        lista.appendChild(div);
+      });
+    }
+
+    function renderizarTudo() {
+      renderizarListaAdmin("misturas");
+      renderizarListaAdmin("sobremesas");
+      renderizarListaAdmin("bebidas");
+
+      renderizarMisturasCliente();
+      renderizarSobremesasCliente();
+      renderizarBebidasCliente();
+
+      renderizarClientes();
+      renderizarCupons();
+      renderizarPedido();
+    }
+
+    window.onload = function () {
+      carregarDados();
+      atualizarStatusLoja();
+      renderizarTudo();
+    };
+  </script></body></html>
